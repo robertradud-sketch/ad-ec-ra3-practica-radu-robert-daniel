@@ -1,5 +1,7 @@
 package org.educa.service;
 
+import org.educa.dao.VueloDAO;
+import org.educa.dao.VueloDAOImpl;
 import org.educa.entity.AeropuertoEntity;
 import org.educa.entity.VueloEntity;
 
@@ -9,8 +11,11 @@ import java.util.List;
 public class VueloService {
 
 
+    private VueloDAO vueloDAO = new VueloDAOImpl();
+
     public List<VueloEntity> findByOrigen(AeropuertoEntity origen) {
-        return null;
+
+        return vueloDAO.findByOrigen(origen);
     }
 
 
