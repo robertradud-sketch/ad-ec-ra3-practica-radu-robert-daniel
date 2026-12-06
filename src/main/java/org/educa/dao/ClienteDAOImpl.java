@@ -5,11 +5,17 @@ import org.educa.entity.ClienteEntity;
 import org.educa.entity.ReservaEntity;
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
+import org.hibernate.dialect.identity.HANAIdentityColumnSupport;
 import org.hibernate.query.Query;
 
 public class ClienteDAOImpl implements ClienteDAO {
 
 
+    /**
+     * Metodo que busca un cliente por dni en la base de datos
+     * @param dni filtro necesario para buscar el cliente
+     * @return ClienteEntity con las reservas y lo pasajeros
+     */
     @Override
     public ClienteEntity findByDni(String dni) {
 
@@ -30,18 +36,48 @@ public class ClienteDAOImpl implements ClienteDAO {
             ClienteEntity cliente = query.uniqueResult();
 
 
-            // inicializamos sus reservas
-            Hibernate.initialize(cliente.getReservas());
+            if(cliente != null ) {
+                // inicializamos sus reservas
+                Hibernate.initialize(cliente.getReservas());
 
-            // recorremos las reservas para inicializar los pasajeros de cada una de ellas
-            for(ReservaEntity reserva: cliente.getReservas()) {
-                Hibernate.initialize(reserva.getPasajeros());
+                // recorremos las reservas para inicializar los pasajeros de cada una de ellas
+                for(ReservaEntity reserva: cliente.getReservas()) {
+                    Hibernate.initialize(reserva.getPasajeros());
+                }
             }
+
 
 
             return cliente;
 
         }
+
+    }
+
+    /**
+     * Metodo que guarda clientes en la base de datos
+     * @param cliente representa el cliente con todos sus datosque se va a persistir en la base de datos
+     */
+    @Override
+    public void saveCliente(ClienteEntity cliente) {
+
+        try(Session session = HibernateConfiguration.getSessionFactory().openSession()) {
+
+            session.beginTransaction();
+
+            try {
+                session.persist(cliente);
+
+            } catch (Exception e) {
+                session.getTransaction().rollback();
+                throw e;
+            }
+
+            session.getTransaction().commit();
+
+
+        }
+
 
     }
 }
