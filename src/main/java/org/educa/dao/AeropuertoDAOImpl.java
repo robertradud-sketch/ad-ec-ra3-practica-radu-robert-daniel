@@ -5,20 +5,20 @@ import org.educa.entity.AeropuertoEntity;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AeropuertoDAOImpl implements AeropuertoDAO {
 
     /**
      * Metodo que obtiene todos los aeropuertos disponibles en la base de datos
+     *
      * @return List<AeropuertoEntity> con todos los aeropuertos existentes
      */
     @Override
     public List<AeropuertoEntity> findAll() {
 
 
-        try(Session session = HibernateConfiguration.getSessionFactory().openSession()) {
+        try (Session session = HibernateConfiguration.getSessionFactory().openSession()) {
 
             session.beginTransaction();
 
@@ -30,7 +30,6 @@ public class AeropuertoDAOImpl implements AeropuertoDAO {
 
             return query.list();
         }
-
 
 
     }
