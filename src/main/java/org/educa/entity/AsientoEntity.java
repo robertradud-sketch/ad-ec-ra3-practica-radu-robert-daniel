@@ -25,6 +25,6 @@ public class AsientoEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "clase")
     private ClaseAsiento clase;
-
+    @Transient
     private BigDecimal suplemento;
 }

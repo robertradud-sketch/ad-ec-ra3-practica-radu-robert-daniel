@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.io.Serializable;
 import java.util.List;
@@ -30,7 +31,7 @@ public class TripulanteEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "rol")
     private RolTripulante rol;
-
+    
     @ManyToMany(mappedBy = "tripulacion", fetch = FetchType.LAZY)
     private List<VueloEntity> vuelos;
 }
