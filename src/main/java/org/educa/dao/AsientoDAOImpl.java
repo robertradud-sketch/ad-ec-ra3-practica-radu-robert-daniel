@@ -11,6 +11,11 @@ import java.util.List;
 public class AsientoDAOImpl implements AsientoDAO {
 
 
+    /**
+     * Metodo que obtiene asientos disponibles
+     * @param vuelo necesario para filtrar los asientos por vuelo
+     * @return List<AsientoEntity> con todos los asientos obtenidos que pertenezcan al vuelo seleccionado
+     */
     @Override
     public List<AsientoEntity> findDisponibles(VueloEntity vuelo) {
 
