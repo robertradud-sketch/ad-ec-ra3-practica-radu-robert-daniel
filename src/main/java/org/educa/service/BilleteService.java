@@ -22,7 +22,7 @@ public class BilleteService {
         if(anos < 12) {
             precioBillete = precioBillete.subtract(precioBillete.multiply(BigDecimal.valueOf(0.2)));
         }
-        if(billete.getPasajero().getReserva().getCliente().getReservas().size() > numReservas) {
+        if(numReservas > 3) {
             precioBillete = precioBillete.subtract(precioBillete.multiply(BigDecimal.valueOf(0.1)));
         }
 
