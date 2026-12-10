@@ -3,6 +3,7 @@ package org.educa.dao;
 import org.educa.configuration.HibernateConfiguration;
 import org.educa.entity.AsientoEntity;
 import org.educa.entity.VueloEntity;
+import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
@@ -25,6 +26,10 @@ public class AsientoDAOImpl implements AsientoDAO {
 
             Query<AsientoEntity> query = session.createQuery(hql, AsientoEntity.class)
                     .setParameter("avion", vuelo.getAvion());
+
+            for(AsientoEntity asiento : query.list()) {
+                Hibernate.initialize(asiento.getAvion());
+            }
 
             return query.list();
         }

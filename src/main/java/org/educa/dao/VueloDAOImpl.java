@@ -37,7 +37,7 @@ public class VueloDAOImpl implements VueloDAO {
             for (VueloEntity vuelo : listaVuelos) {
                 Hibernate.initialize(vuelo.getDestino());
                 Hibernate.initialize(vuelo.getTripulacion());
-                /*Hibernate.initialize(vuelo.getOrigen());*/
+                Hibernate.initialize(vuelo.getOrigen());
                 Hibernate.initialize(vuelo.getAvion());
             }
 
