@@ -1,10 +1,8 @@
 package org.educa.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import lombok.*;
+import org.apache.commons.lang3.builder.ToStringExclude;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -40,7 +38,6 @@ public class VueloEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado")
     private EstadoVuelo estado;
-
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "asignacion_tripulacion",

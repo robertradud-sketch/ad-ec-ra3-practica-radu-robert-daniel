@@ -1,9 +1,7 @@
 package org.educa.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -30,6 +28,8 @@ public class ReservaEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado")
     private EstadoReserva estado;
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = "reserva", cascade = CascadeType.ALL)
     private List<PasajeroEntity> pasajeros = new ArrayList<>();
 }

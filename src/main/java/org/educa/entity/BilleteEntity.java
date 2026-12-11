@@ -17,6 +17,7 @@ public class BilleteEntity implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_billete")
     private Integer idBillete;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_pasajero")

@@ -22,10 +22,12 @@ public class AsientoDAOImpl implements AsientoDAO {
 
         try(Session session = HibernateConfiguration.getSessionFactory().openSession()) {
 
-            String hql = "FROM AsientoEntity WHERE avion = :avion";
+            String hql = "FROM AsientoEntity a WHERE a.avion = :avion AND a NOT IN "
+                    + "(SELECT b.asiento FROM BilleteEntity b WHERE b.vuelo = :vuelo)";
 
             Query<AsientoEntity> query = session.createQuery(hql, AsientoEntity.class)
-                    .setParameter("avion", vuelo.getAvion());
+                    .setParameter("avion", vuelo.getAvion()).
+                    setParameter("vuelo", vuelo);
 
             for(AsientoEntity asiento : query.list()) {
                 Hibernate.initialize(asiento.getAvion());

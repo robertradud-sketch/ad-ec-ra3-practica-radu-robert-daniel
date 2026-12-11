@@ -1,9 +1,7 @@
 package org.educa.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -32,6 +30,8 @@ public class ClienteEntity implements Serializable {
     private String email;
     @Column(name = "telefono")
     private String telefono;
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
     private List<ReservaEntity> reservas = new ArrayList<>();
 }

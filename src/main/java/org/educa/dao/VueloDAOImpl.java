@@ -25,7 +25,7 @@ public class VueloDAOImpl implements VueloDAO {
 
             session.beginTransaction();
 
-            String hql = "FROM VueloEntity WHERE origen = :origen AND estado != :cancelado";
+            String hql = "FROM VueloEntity WHERE origen = :origen AND estado != :cancelado ORDER BY fecSalida";
 
             Query<VueloEntity> query = session.createQuery(hql, VueloEntity.class)
                     .setParameter("origen", origen)
