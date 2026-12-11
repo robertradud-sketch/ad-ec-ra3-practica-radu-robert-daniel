@@ -9,8 +9,7 @@ import org.hibernate.service.ServiceRegistry;
 public class HibernateConfiguration {
     private HibernateConfiguration() throws IllegalAccessException {
         throw new IllegalAccessException("This class does not need to be instantiated");
-    }    @Getter
-    private static SessionFactory sessionFactory = buildSessionFactory();
+    }
 
     private static SessionFactory buildSessionFactory() {
         try {
@@ -26,6 +25,9 @@ public class HibernateConfiguration {
             throw new ExceptionInInitializerError(ex);
         }
     }
+
+    @Getter
+    private static SessionFactory sessionFactory = buildSessionFactory();
 
 
 }

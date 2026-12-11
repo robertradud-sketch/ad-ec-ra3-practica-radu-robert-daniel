@@ -29,7 +29,8 @@ public class VueloDAOImpl implements VueloDAO {
 
             Query<VueloEntity> query = session.createQuery(hql, VueloEntity.class)
                     .setParameter("origen", origen)
-                    .setParameter("cancelado", EstadoVuelo.CANCELADO);
+                    .setParameter("cancelado", EstadoVuelo.CANCELADO)
+                    .setReadOnly(true);
 
 
             List<VueloEntity> listaVuelos = query.list();

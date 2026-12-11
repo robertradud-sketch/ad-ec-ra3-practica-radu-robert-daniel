@@ -27,10 +27,7 @@ public class ClienteDAOImpl implements ClienteDAO {
 
             Query<ClienteEntity> query = session.createQuery(hql, ClienteEntity.class)
                     .setParameter("dni", dni).setReadOnly(true);
-            // el setReadOnly es util solo si sabes que vas a leer el cliente y no cambiarlo durante esa sesión.
 
-            // Ejecuta la consulta y devuelve el cliente encontrado; si no existe, devuelve null.
-            // Si encuentra más de un cliente con ese DNI, se produce una excepción.
             ClienteEntity cliente = query.uniqueResult();
 
 
@@ -69,7 +66,6 @@ public class ClienteDAOImpl implements ClienteDAO {
                 session.getTransaction().rollback();
                 throw e;
             }
-
 
 
         }

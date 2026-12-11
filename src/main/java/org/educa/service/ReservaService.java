@@ -7,7 +7,6 @@ import org.educa.entity.PasajeroEntity;
 import org.educa.entity.ReservaEntity;
 import org.educa.util.ReservaUtils;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ReservaService {
@@ -18,11 +17,17 @@ public class ReservaService {
     /**
      * Metodo que llama al metodo de {@link ReservaDAOImpl} para persistir la reserva creada junto a sus pasajeros
      * y billetes
+     *
      * @param reserva objeto que se va a guardar en la base de datos
      */
     public void save(ReservaEntity reserva) {
 
-        reserva.setCodReserva(ReservaUtils.generarCodigoReserva());
+        String codigo;
+        do {
+            codigo = ReservaUtils.generarCodigoReserva();
+        } while (reservaDAO.existsByCodigo(codigo));
+
+        reserva.setCodReserva(codigo);
         reserva.setFecReserva(LocalDateTime.now());
         reserva.setEstado(EstadoReserva.CONFIRMADA);
 

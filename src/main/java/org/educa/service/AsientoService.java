@@ -8,7 +8,6 @@ import org.educa.entity.VueloEntity;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
 import java.util.List;
 
 public class AsientoService {
@@ -18,6 +17,7 @@ public class AsientoService {
 
     /**
      * Metodo que llama al metodo de la clase {@link AsientoDAOImpl} para obtener asientos libres
+     *
      * @param vuelo necesario para obtener los asientos libres especificos del este vuelo
      * @return List<AsientoEntity> con todos los asientos disponibles encontrados
      */
@@ -25,7 +25,7 @@ public class AsientoService {
 
         List<AsientoEntity> listaAsientos = asientoDAO.findDisponibles(vuelo);
 
-        for(AsientoEntity asiento : listaAsientos) {
+        for (AsientoEntity asiento : listaAsientos) {
             calcularSuplemento(asiento);
         }
 
@@ -36,6 +36,7 @@ public class AsientoService {
 
     /**
      * Metodo que calcula el suplemento para cada asiento
+     *
      * @param asiento necesario para saber sobre que asiento calcular el suplemento
      */
     private void calcularSuplemento(AsientoEntity asiento) {
@@ -43,17 +44,13 @@ public class AsientoService {
 
         switch (asiento.getClase()) {
 
-            case ClaseAsiento.TURISTA ->
-                    suplemento = BigDecimal.valueOf(0).setScale(2, RoundingMode.HALF_UP);
+            case ClaseAsiento.TURISTA -> suplemento = BigDecimal.valueOf(0).setScale(2, RoundingMode.HALF_UP);
 
-            case ClaseAsiento.PREMIUM_ECONOMY ->
-                suplemento = BigDecimal.valueOf(35).setScale(2, RoundingMode.HALF_UP);
+            case ClaseAsiento.PREMIUM_ECONOMY -> suplemento = BigDecimal.valueOf(35).setScale(2, RoundingMode.HALF_UP);
 
-            case ClaseAsiento.BUSINESS ->
-                    suplemento = BigDecimal.valueOf(120).setScale(2, RoundingMode.HALF_UP);
+            case ClaseAsiento.BUSINESS -> suplemento = BigDecimal.valueOf(120).setScale(2, RoundingMode.HALF_UP);
 
-            default ->
-                    suplemento = BigDecimal.valueOf(250).setScale(2, RoundingMode.HALF_UP);
+            default -> suplemento = BigDecimal.valueOf(250).setScale(2, RoundingMode.HALF_UP);
 
         }
 
