@@ -22,11 +22,9 @@ public class ClienteDAOImpl implements ClienteDAO {
         try (Session session = HibernateConfiguration.getSessionFactory().openSession()) {
 
             session.beginTransaction();
-            // consulta hql que opera sobre las entidades java
+
             String hql = "FROM ClienteEntity c WHERE c.dni = :dni";
 
-            // declaramos una variable de tipo consulta que trabaja con resultados de ClienteEntity, por ende
-            // almacenara el objeto Cliente que devuelve la consulta
             Query<ClienteEntity> query = session.createQuery(hql, ClienteEntity.class)
                     .setParameter("dni", dni).setReadOnly(true);
             // el setReadOnly es util solo si sabes que vas a leer el cliente y no cambiarlo durante esa sesión.
@@ -37,10 +35,8 @@ public class ClienteDAOImpl implements ClienteDAO {
 
 
             if (cliente != null) {
-                // inicializamos sus reservas
                 Hibernate.initialize(cliente.getReservas());
 
-                // recorremos las reservas para inicializar los pasajeros de cada una de ellas
                 for (ReservaEntity reserva : cliente.getReservas()) {
                     Hibernate.initialize(reserva.getPasajeros());
                 }
@@ -54,9 +50,9 @@ public class ClienteDAOImpl implements ClienteDAO {
     }
 
     /**
-     * Metodo que guarda clientes en la base de datos
+     * Inserta la reserva junto con sus pasajeros y billetes. Si falla alguna inserción, no se guarda nada.
      *
-     * @param cliente representa el cliente con todos sus datosque se va a persistir en la base de datos
+     * @param cliente representa el cliente con todos sus datos que se va a persistir en la base de datos
      */
     @Override
     public void saveCliente(ClienteEntity cliente) {
@@ -67,13 +63,13 @@ public class ClienteDAOImpl implements ClienteDAO {
 
             try {
                 session.persist(cliente);
+                session.getTransaction().commit();
 
             } catch (Exception e) {
                 session.getTransaction().rollback();
                 throw e;
             }
 
-            session.getTransaction().commit();
 
 
         }

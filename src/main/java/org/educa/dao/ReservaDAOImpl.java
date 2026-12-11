@@ -6,6 +6,12 @@ import org.hibernate.Hibernate;
 import org.hibernate.Session;
 
 public class ReservaDAOImpl implements ReservaDAO {
+
+    /**
+     * Metodo que persiste la reserva en la base de datos junto a sus pasajeros y billetes que se guardan en cascada
+     * en una unica transaccion
+     * @param reserva el objeto que se va a guardar en la base de datos que a su vez contiene pasajeros y billetes
+     */
     @Override
     public void save(ReservaEntity reserva) {
 

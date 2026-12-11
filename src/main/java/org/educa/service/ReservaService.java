@@ -15,6 +15,11 @@ public class ReservaService {
 
     private final ReservaDAO reservaDAO = new ReservaDAOImpl();
 
+    /**
+     * Metodo que llama al metodo de {@link ReservaDAOImpl} para persistir la reserva creada junto a sus pasajeros
+     * y billetes
+     * @param reserva objeto que se va a guardar en la base de datos
+     */
     public void save(ReservaEntity reserva) {
 
         reserva.setCodReserva(ReservaUtils.generarCodigoReserva());
